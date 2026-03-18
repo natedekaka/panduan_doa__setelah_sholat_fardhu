@@ -1,1 +1,76 @@
 @import "tailwindcss";
+
+:root {
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --primary: #059669; /* Emerald 600 */
+  --primary-dark: #064e3b; /* Emerald 900 */
+  --primary-light: #ecfdf5; /* Emerald 50 */
+  --accent: #10b981; /* Emerald 500 */
+}
+
+/* Theme Overrides */
+[data-theme='royal'] {
+  --primary: #2563eb; /* Blue 600 */
+  --primary-dark: #1e3a8a; /* Blue 900 */
+  --primary-light: #eff6ff; /* Blue 50 */
+  --accent: #3b82f6; /* Blue 500 */
+}
+
+[data-theme='midnight'] {
+  --primary: #7c3aed; /* Violet 600 */
+  --primary-dark: #2e1065; /* Violet 900 */
+  --primary-light: #f5f3ff; /* Violet 50 */
+  --accent: #8b5cf6; /* Violet 500 */
+}
+
+[data-theme='earth'] {
+  --primary: #b45309; /* Amber 700 */
+  --primary-dark: #451a03; /* Amber 900 */
+  --primary-light: #fffbeb; /* Amber 50 */
+  --accent: #d97706; /* Amber 600 */
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bg-islamic {
+  background-color: var(--primary-dark);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='white' fill-opacity='0.05'%3E%3Cpath d='M0 0h80v80H0z'/%3E%3Cpath d='M40 0l40 40-40 40L0 40z'/%3E%3C/g%3E%3C/svg%3E");
+  transition: background-color 0.5s ease;
+}
+
+/* Custom Utilities using Variables */
+.text-primary { color: var(--primary); }
+.bg-primary { background-color: var(--primary); }
+.border-primary { border-color: var(--primary); }
+.bg-primary-light { background-color: var(--primary-light); }
+.text-primary-dark { color: var(--primary-dark); }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in { animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+.dark ::-webkit-scrollbar-thumb { background: #1e1e24; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
